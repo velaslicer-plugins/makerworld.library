@@ -1,0 +1,14 @@
+{
+  "description": "Browse, search and download the models of MakerWorld; downloads need a MakerWorld sign-in.",
+  "sort.relevance": "Relevance",
+  "sort.downloads": "Downloads",
+  "sort.popular": "Popular",
+  "sort.likes": "Likes",
+  "sort.newest": "Newest",
+  "sort.boosts": "Boosts",
+  "period.all": "All time",
+  "period.day": "Last 24 hours",
+  "period.week": "Last 7 days",
+  "period.month": "Last 30 days",
+  "period.year": "Last year"
+}

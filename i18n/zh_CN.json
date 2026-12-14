@@ -1,0 +1,14 @@
+{
+  "description": "浏览、搜索和下载 MakerWorld 的模型；下载需要登录 MakerWorld。",
+  "sort.relevance": "相关性",
+  "sort.downloads": "下载量",
+  "sort.popular": "热门",
+  "sort.likes": "点赞量",
+  "sort.newest": "最新",
+  "sort.boosts": "助力数",
+  "period.all": "所有时间",
+  "period.day": "24 小时内",
+  "period.week": "7 天内",
+  "period.month": "30 天内",
+  "period.year": "1 年内"
+}

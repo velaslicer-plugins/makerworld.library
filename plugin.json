@@ -1,0 +1,32 @@
+{
+  "id": "makerworld.library",
+  "name": "@Online Models",
+  "version": "1.0.4",
+  "api": 1,
+  "author": "Vela Slicer.NET",
+  "license": "AGPL-3.0",
+  "description": "@description",
+  "strings": {
+    "zh_CN": "i18n/zh_CN.json",
+    "zh_TW": "i18n/zh_TW.json",
+    "en": "i18n/en.json"
+  },
+  "entry": "main.py",
+  "declares": {
+    "network": [
+      "makerworld.com",
+      "bambulab.com"
+    ]
+  },
+  "components": [
+    {
+      "type": "home-source@1",
+      "id": "makerworld-library",
+      "layout": "template:library",
+      "title": "@Online Models",
+      "subtitle": "MakerWorld",
+      "profile": "shared",
+      "user_agent": "VelaSlicer/1.0"
+    }
+  ]
+}
