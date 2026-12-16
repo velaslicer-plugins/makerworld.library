@@ -10,5 +10,6 @@
   "period.day": "Last 24 hours",
   "period.week": "Last 7 days",
   "period.month": "Last 30 days",
-  "period.year": "Last year"
+  "period.year": "Last year",
+  "download.limited": "MakerWorld is limiting downloads right now — try again later."
 }

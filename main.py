@@ -10,13 +10,14 @@ everything else (network, time-out, 5xx / 408 / 429) IoError, the detail tagged 
 import json
 from urllib.parse import quote, urlsplit
 
-from slicer import ErrorCode, Failure
+from slicer import Cancelled, ErrorCode, Failure
 from slicer.helpers import array, child, failure_code, long, number, plain_text, tagged, text
 from slicer.home import Account, Detail, Download, Filament, Item, Page, Plate, Summary, sign_in_required
 from slicer.templates import LibrarySource
 from slicer.ui import page
 
 SITE = "https://makerworld.com"
+LIMITED = 418  # MakerWorld's answer while it limits downloads
 STAFF_PICKS = "https://api.bambulab.com/v1/design-service/design/staffpick/"
 COOKIE_SITES = (SITE, "https://bambulab.com")
 PAGE_SIZE = 24
@@ -195,8 +196,18 @@ class MakerWorld(LibrarySource):
                       collects=_i32(long(d, "collectionCount")), items=profiles)
 
     def download(self, ctx, model_id, item_id):
-        """Signed 3MF address of one print profile (instance); needs the account token."""
-        got = _get(ctx, SITE + "/api/v1/design-service/instance/" + _escape(item_id) + "/f3mf?type=download", auth=True)
+        """Signed 3MF address of one print profile (instance); needs the account token. MakerWorld answers HTTP 418 while it
+        limits downloads (many in a short time): the user gets one plain line instead of "Download failed (418)" (owner 12-15)."""
+        try:
+            got = _get(ctx, SITE + "/api/v1/design-service/instance/" + _escape(item_id) + "/f3mf?type=download", auth=True)
+        except Failure as failure:
+            if not failure.detail.startswith("[" + str(LIMITED) + "]"):
+                raise
+            try:
+                ctx.notify("@download.limited")
+            except Failure:
+                raise failure  # no line shown: keep "Download failed (418)"
+            raise Cancelled(failure.detail)  # the line above is the whole message: no "Download failed (418)" card
         node = child(got, "data") if isinstance(child(got, "data"), dict) else got
         url = text(node, "url")
         if not _is_https(url):
